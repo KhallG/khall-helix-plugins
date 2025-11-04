@@ -1,8 +1,8 @@
-local MODULE = MODULE
+local PLUGIN = PLUGIN
 
-MODULE.name = "C_Hands Generator"
-MODULE.description = "Generates custom hands for players."
-MODULE.author = "Khall"
+PLUGIN.name = "C_Hands Generator"
+PLUGIN.description = "Generates custom hands for players."
+PLUGIN.author = "Khall"
 
 if CLIENT then 
     local playerMeta = FindMetaTable("Player")
@@ -71,7 +71,7 @@ if CLIENT then
         return data
     end
 
-    function MODULE:OutfitApply(ply, model, download_info)
+    function PLUGIN:OutfitApply(ply, model, download_info)
         ply.m_sCGENForcedModel = model != "" and model or nil
 
         if model == "" then 
@@ -186,7 +186,7 @@ if CLIENT then
         end
     end
 
-    function MODULE:PostDrawPlayerHands(ent, vm, ply, wep)
+    function PLUGIN:PostDrawPlayerHands(ent, vm, ply, wep)
         if CurTime() - CGEN_CurTime >= 0.1 then
             ent.Draw = function() 
                 CGEN_HandsDraw(ent)
